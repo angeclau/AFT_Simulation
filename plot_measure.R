@@ -48,7 +48,7 @@ plot_measure <- function(table, name, grid_step = 150, yrange = c(0,1)){
       breaks = seq(min(df$p), max(df$p), by = grid_step)
     ) +
     scale_y_continuous(limits = yrange) +
-    theme_ipsum() +
+    theme_ipsum(base_family = "sans") +
     theme(
       legend.position = "top",
       legend.title = element_blank(),

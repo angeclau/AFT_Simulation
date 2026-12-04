@@ -7,7 +7,7 @@
 # Table S1 : Log-normal model
 # Table S2 : Log-logistic model
 #
-# Results are saved in:
+# Each table is saved both as LaTeX (.tex) and as CSV (.csv) in:
 # OUTPUT_SNR_0.8/MainSimulationTables
 # =============================================================================
 
@@ -245,6 +245,106 @@ MakeMainSimulationTables <- function(tableFolder = "MainSimulationTables",
   }
   
   # ===========================================================================
+  # Create one CSV table (same layout as the LaTeX table: rows and columns)
+  # Returns a character matrix with 14 columns:
+  # Case | Index | 6 methods (weak) | 6 methods (strong)
+  # ===========================================================================
+  
+  create_csv <- function(model_name, dat){
+    
+    methods <- c(
+      "only U",
+      "only Z",
+      "early fusion",
+      "rho=0.25",
+      "rho=0.5",
+      "rho=0.75"
+    )
+    
+    metrics <- c(
+      "Harrell’s C-index",
+      "Uno's C-index",
+      "FPR",
+      "FNR",
+      "NSR"
+    )
+    
+    df <- dat %>%
+      filter(model == model_name)
+    
+    tz_values <- sort(
+      unique(df$tz),
+      decreasing = TRUE
+    )
+    
+    tu_value <- unique(df$tu)[1]
+    
+    blank <- rep("", 14)
+    
+    header1 <- c(
+      "", "",
+      "weak effect of high dimensionality", rep("", 5),
+      "strong effect of high dimensionality", rep("", 5)
+    )
+    
+    header2 <- c("Case", "Index", methods, methods)
+    
+    rows <- list(header1, blank, header2, blank)
+    
+    for(tzv in tz_values){
+      
+      weak_tab <- df %>%
+        filter(
+          weak == "TRUE",
+          tz == tzv
+        )
+      
+      strong_tab <- df %>%
+        filter(
+          weak == "FALSE",
+          tz == tzv
+        )
+      
+      rows[[length(rows) + 1]] <- blank
+      
+      for(i in seq_along(metrics)){
+        
+        metric <- metrics[i]
+        
+        left <- weak_tab %>%
+          filter(Index == metric) %>%
+          select(all_of(methods)) %>%
+          unlist(use.names = FALSE)
+        
+        right <- strong_tab %>%
+          filter(Index == metric) %>%
+          select(all_of(methods)) %>%
+          unlist(use.names = FALSE)
+        
+        case_label <- ""
+        
+        if(i == 3){
+          case_label <- paste0("tu=", tu_value)
+        }
+        
+        if(i == 4){
+          case_label <- paste0("tz=", tzv)
+        }
+        
+        rows[[length(rows) + 1]] <- c(
+          case_label,
+          metric,
+          sprintf("%.3f", c(left, right))
+        )
+      }
+      
+      rows[[length(rows) + 1]] <- blank
+    }
+    
+    do.call(rbind, rows)
+  }
+  
+  # ===========================================================================
   # Models and manuscript table names
   # ===========================================================================
   
@@ -280,6 +380,7 @@ MakeMainSimulationTables <- function(tableFolder = "MainSimulationTables",
     cat(rep("=",80), sep="")
     cat("\n\n")
     
+    # ---- LaTeX ----
     tex <- create_table(
       model_name  = models[i],
       table_name  = table_names[i],
@@ -293,6 +394,25 @@ MakeMainSimulationTables <- function(tableFolder = "MainSimulationTables",
         output_folder,
         paste0(table_names[i], ".tex")
       )
+    )
+    
+    # ---- CSV ----
+    csv_tab <- create_csv(
+      model_name = models[i],
+      dat        = dat
+    )
+    
+    write.table(
+      csv_tab,
+      file = file.path(
+        output_folder,
+        paste0(table_names[i], ".csv")
+      ),
+      sep          = ",",
+      row.names    = FALSE,
+      col.names    = FALSE,
+      quote        = FALSE,
+      fileEncoding = "UTF-8"
     )
     
     # Print table in console

@@ -18,18 +18,12 @@ rate<-40
 lam_min<-F
 snr <- 0.8
 
-## parallel setting. The choice depend on the system where the simulation is running
+## parallel setting. 
+# Note on Mac Os with Apple Silicon processor and R 4.5.2 it is better to avoid nested parallelism
 parallel_rho<-TRUE 
 ncore_max_rho<-4
-parallel_cv<- TRUE
-ncore_max_cv<- 5 
-
-# Note on Mac Os with Apple Silicon processor and R 4.5.2 it is better to avoid nested parallelism)
-if ( getRversion()>= "4.5.2" && R.version$arch =="aarch64"){ 
-  print("Removed the nested parallelism") 
-  parallel_cv<- FALSE
-  ncore_max_cv<- 1
-  }
+parallel_cv<- FALSE
+ncore_max_cv<- 1 
 
 
 ## Output folder where partial tables and figures will be saved

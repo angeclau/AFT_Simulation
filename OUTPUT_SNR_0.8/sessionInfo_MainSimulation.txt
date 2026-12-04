@@ -1,14 +1,14 @@
 ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────────
  setting  value
  version  R version 4.5.3 (2026-03-11)
- os       macOS 27.0.1
+ os       macOS 27.2.1
  system   aarch64, darwin20
  ui       RStudio
  language (EN)
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       Europe/Rome
- date     2026-10-14
+ date     2026-11-29
  rstudio  2026.09.0+174 Autumn Hawkbit (desktop)
  pandoc   3.10 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64/ (via rmarkdown)
  quarto   1.10.18 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto
@@ -40,7 +40,7 @@
  fastmap        1.2.0      2024-05-15 [1] CRAN (R 4.5.0)
  flexsurv     * 2.3.2      2024-08-17 [1] CRAN (R 4.5.0)
  forcats      * 1.0.1      2025-09-25 [1] CRAN (R 4.5.0)
- foreign        0.8-91     2026-01-29 [1] CRAN (R 4.5.3)
+ foreign        0.8-92     2026-10-17 [1] CRAN (R 4.5.2)
  Formula        1.2-6      2026-08-03 [1] CRAN (R 4.5.2)
  generics       0.1.4      2025-05-09 [1] CRAN (R 4.5.0)
  ggplot2      * 4.0.3      2026-04-22 [1] CRAN (R 4.5.2)
@@ -105,7 +105,7 @@
  tzdb           0.5.0      2025-03-15 [1] CRAN (R 4.5.0)
  vctrs          0.7.3      2026-04-11 [1] CRAN (R 4.5.2)
  withr          3.0.3      2026-06-19 [1] CRAN (R 4.5.2)
- xfun           0.61       2026-09-16 [1] CRAN (R 4.5.2)
+ xfun           0.62       2026-10-16 [1] CRAN (R 4.5.2)
 
  [1] /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/library
  * ── Packages attached to the search path.

@@ -151,23 +151,18 @@ myseed=123
     dir.create(dir_out)
   }
     # size of complete dataset
-    n<-250
+    n<-200
   
     # number of variables
     pu<-500  ## number of variables in U for the large dataset
     pz<-500 ## number of variables in Z for the large dataset
     p<- pu+pz
     
-    rl<-40
-    rl_pos <-20
-    ntrain<-200
-    ntest<-50
-    
     # number of screned variables in each view (it should be subset of pu and pz)
     pu_vec<-c(100,200,300,400,500)
     pz_vec<-c(100,200,300,400,500)
     
-    rl<-40 # overall number of rtyly significant variables
+    rl<-40 # overall number of significant variables
     rl_pos <-20
     ntrain<-150
     ntest<-50
@@ -395,7 +390,7 @@ myseed=123
        file_in <- paste0(dir_input,"Cindex_Uno_nsimul_",nsimul,"_model_",model,"_p_",pp,"_tu_",tu,"_tz_",tz,"_rate_",rate,"_lam_min_", lam_min,"_SNR_",snr,".txt")
        C.index_uno <- read.table(file = file_in, sep = "\t",header = TRUE,check.names=FALSE)
        C.index_uno.tab.p <- apply( C.index_uno,2,mean)
-       C.index_uno.tab  <-rbind( C.index_uno.tab,Cindex.tab.p)
+       C.index_uno.tab  <-rbind( C.index_uno.tab,C.index_uno.tab.p)
   
        file_in<-paste0(dir_input,"FPR_nsimul_",nsimul,"_model_",model,"_p_",pp,"_tu_",tu,"_tz_",tz,"_rate_",rate,"_lam_min_", lam_min,"_SNR_",snr,".txt")
        FPR=read.table(file = file_in, sep = "\t",header = TRUE,check.names=FALSE)

@@ -142,7 +142,7 @@ The *Main_Simulation_Direct_algorithm.R* function runs 4 parameter
 configurations per each of the 3 models and 2 dimensionality settings.
 In particular, the simulation considers: - $t_U=6$ and $t_Z$ can assume
 values 6,4,2,0. (parameter configurations) - model can assume values
-“weibull”,“lognormal” and “loglogistic” (model configurations) - weak
+"weibull","lognormal" and "loglogistic" (model configurations) - weak
 can assume values TRUE and FALSE (dimensionality scenario
 configurations). The entire main simulation has a total of:
 $3 \times 4 \times 2 = 24$ simulation scenarios, and 50 independent
@@ -187,7 +187,7 @@ detailed information.
 
 The simulation results shown in the manuscript were obtained using R
 version 4.5.3 on a MacBook pro Apple M4 Max using only parallelization
-over rho values and default settings.
+over rho values and default settings, (i.e., parallel.rho <- TRUE; parallel.cv <- FALSE; ncore_max_rho <- 4; ncore_max_cv <- 1).  
 
 - The execution of **Main_Simulation_Direct_algorithm.R** requires about
   17 hours: Intermediate results are saved in the **OUTPUT_SNR_0.8**
@@ -203,7 +203,6 @@ over rho values and default settings.
   **Additional_OUTPUT** folder.
 
 ## Session Info for the Main Simulation
-## Session info
 
 The results in the manuscript were obtained with the environments
 summarized below. Click on the sections to expand the full list of
@@ -220,7 +219,7 @@ package versions.
 | Quarto   | 1.10.18                                |
 | Locale   | en_US.UTF-8                            |
 | Timezone | Europe/Rome                            |
-| Date     | 2026-10-14                             |
+| Date     | 2026-11-29                             |
 
 <details>
 <summary><b>Package versions (main simulation)</b></summary>
@@ -252,7 +251,7 @@ package versions.
  fastmap        1.2.0      2024-05-15 [1] CRAN (R 4.5.0)
  flexsurv     * 2.3.2      2024-08-17 [1] CRAN (R 4.5.0)
  forcats      * 1.0.1      2025-09-25 [1] CRAN (R 4.5.0)
- foreign        0.8-91     2026-01-29 [1] CRAN (R 4.5.3)
+ foreign        0.8-92     2026-10-17 [1] CRAN (R 4.5.2)
  Formula        1.2-6      2026-08-03 [1] CRAN (R 4.5.2)
  generics       0.1.4      2025-05-09 [1] CRAN (R 4.5.0)
  ggplot2      * 4.0.3      2026-04-22 [1] CRAN (R 4.5.2)
@@ -317,10 +316,11 @@ package versions.
  tzdb           0.5.0      2025-03-15 [1] CRAN (R 4.5.0)
  vctrs          0.7.3      2026-04-11 [1] CRAN (R 4.5.2)
  withr          3.0.3      2026-06-19 [1] CRAN (R 4.5.2)
- xfun           0.61       2026-09-16 [1] CRAN (R 4.5.2)
+ xfun           0.62       2026-10-16 [1] CRAN (R 4.5.2)
 
  [1] /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/library
  * ── Packages attached to the search path.
+
 ```
 
 </details>
@@ -328,13 +328,13 @@ package versions.
 ### Additional simulation
 
 The platform is the same as for the main simulation (R 4.5.3, macOS 27.0.1,
-aarch64, RStudio 2026.09.0+174, date 2026-10-14).
+aarch64, RStudio 2026.09.0+174, date 2026-11-28).
 
 <details>
 <summary><b>Package versions (additional simulation)</b></summary>
 
 ```text
- package      * version    date (UTC) lib source
+package      * version    date (UTC) lib source
  abind          1.4-8      2024-09-12 [1] CRAN (R 4.5.0)
  AFTCoop      * 0.2.4      2026-04-28 [1] local (AFTCoop_0.2.4.tar.gz)
  askpass        1.2.1      2024-10-04 [1] CRAN (R 4.5.0)
@@ -361,7 +361,7 @@ aarch64, RStudio 2026.09.0+174, date 2026-10-14).
  fastmap        1.2.0      2024-05-15 [1] CRAN (R 4.5.0)
  flexsurv     * 2.3.2      2024-08-17 [1] CRAN (R 4.5.0)
  forcats      * 1.0.1      2025-09-25 [1] CRAN (R 4.5.0)
- foreign        0.8-91     2026-01-29 [1] CRAN (R 4.5.3)
+ foreign        0.8-92     2026-10-17 [1] CRAN (R 4.5.2)
  Formula        1.2-6      2026-08-03 [1] CRAN (R 4.5.2)
  generics       0.1.4      2025-05-09 [1] CRAN (R 4.5.0)
  ggplot2      * 4.0.3      2026-04-22 [1] CRAN (R 4.5.2)
@@ -373,6 +373,7 @@ aarch64, RStudio 2026.09.0+174, date 2026-10-14).
  Hmisc        * 5.3-0      2026-09-06 [1] CRAN (R 4.5.2)
  hms            1.1.4      2025-10-17 [1] CRAN (R 4.5.0)
  hrbrthemes   * 0.9.3      2026-04-20 [1] CRAN (R 4.5.2)
+ htmlTable      2.5.0      2026-04-22 [1] CRAN (R 4.5.2)
  htmltools      0.5.9      2025-12-04 [1] CRAN (R 4.5.2)
  htmlwidgets    1.6.4      2023-12-06 [1] CRAN (R 4.5.0)
  knitr          1.52       2026-09-06 [1] CRAN (R 4.5.2)
@@ -425,7 +426,7 @@ aarch64, RStudio 2026.09.0+174, date 2026-10-14).
  tzdb           0.5.0      2025-03-15 [1] CRAN (R 4.5.0)
  vctrs          0.7.3      2026-04-11 [1] CRAN (R 4.5.2)
  withr          3.0.3      2026-06-19 [1] CRAN (R 4.5.2)
- xfun           0.61       2026-09-16 [1] CRAN (R 4.5.2)
+ xfun           0.62       2026-10-16 [1] CRAN (R 4.5.2)
 
  [1] /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/library
  * ── Packages attached to the search path.
